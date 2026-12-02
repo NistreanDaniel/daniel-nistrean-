@@ -1,4 +1,5 @@
 import { AudioWaveform, Car, House } from "lucide-react";
+import Image from "next/image";
 import type { CvContent, Project } from "@/content/types";
 import { getScreenshots } from "@/lib/screenshots";
 import { Cell, Group, Screen } from "./ios";
@@ -8,6 +9,17 @@ const ICONS = { house: House, car: Car, waveform: AudioWaveform } satisfies Reco
 
 /** App icon: squircle with the app's accent colour. */
 function AppIcon({ project, size }: { project: Project; size: number }) {
+  if (project.iconImage)
+    return (
+      <Image
+        src={project.iconImage}
+        alt=""
+        width={size}
+        height={size}
+        className="shrink-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12)]"
+        style={{ borderRadius: size * 0.225 }}
+      />
+    );
   const Icon = ICONS[project.icon];
   return (
     <span

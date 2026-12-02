@@ -28,6 +28,8 @@ export type Project = {
   tagline: string;
   status: string;
   icon: "house" | "car" | "waveform";
+  /** Real app icon in /public (falls back to the generated icon). */
+  iconImage?: string;
   facts: { label: string; value: string; note?: string }[];
   description: string;
   highlights: string[];

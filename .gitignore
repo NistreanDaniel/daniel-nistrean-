@@ -42,3 +42,6 @@ next-env.d.ts
 
 # private context about personal apps (not published)
 /docs/
+
+# raw phone screenshots dropped in the root (organized copies live in public/projects)
+/IMG_*

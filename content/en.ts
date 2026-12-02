@@ -202,6 +202,7 @@ export const en: CvContent = {
         tagline: "Home utilities, under control.",
         status: "TestFlight",
         icon: "house",
+        iconImage: "/icons/mymorhen.png",
         facts: [
           { label: "Platform", value: "iOS", note: "iPhone" },
           { label: "Account", value: "None", note: "data on device" },
@@ -226,6 +227,7 @@ export const en: CvContent = {
         tagline: "A service logbook for your car.",
         status: "TestFlight",
         icon: "car",
+        iconImage: "/icons/mycar.png",
         facts: [
           { label: "Platform", value: "iOS", note: "native SwiftUI UI" },
           { label: "Tests", value: "85", note: "Jest" },
@@ -243,7 +245,7 @@ export const en: CvContent = {
           "85 automated tests, feature-based architecture enforced with ESLint",
         ],
         stack: ["Expo SDK 58", "React Native", "TypeScript", "Expo Router", "@expo/ui", "SQLite", "TanStack Query", "Jest"],
-        accent: "#0EA5E9",
+        accent: "#EF4444",
       },
       {
         slug: "voice-analyzer",
@@ -259,12 +261,13 @@ export const en: CvContent = {
         description:
           "A vocal spectrum analysis system that tells users how to mix their voice against an uploaded reference track.",
         highlights: [
-          "React Native UI",
-          "Python signal-processing logic",
-          "ESP32 running a local server",
+          "Record your voice in the app, or pick a vocal file, next to the instrumental track",
+          "Compares the spectral bands of the vocal and the track (sub-low to air)",
+          "Detects issues like a boxy midrange or weak presence, and suggests concrete EQ moves",
+          "React Native UI, Python signal-processing logic, ESP32 running a local server",
         ],
         stack: ["React Native", "Python", "ESP32"],
-        accent: "#A855F7",
+        accent: "#14B8A6",
       },
     ],
   },

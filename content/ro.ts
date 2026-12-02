@@ -249,7 +249,12 @@ export const ro: CvContent = {
         ],
         description:
           "Un sistem de analiză a spectrului vocal care le spune utilizatorilor cum să-și mixeze vocea față de o piesă de referință încărcată.",
-        highlights: ["Interfață în React Native", "Logică de procesare a semnalului în Python", "ESP32 care rulează un server local"],
+        highlights: [
+          "Îți înregistrezi vocea în aplicație sau alegi un fișier vocal, alături de piesa instrumentală",
+          "Compară benzile spectrale ale vocii și ale piesei (de la sub-low la air)",
+          "Detectează probleme, de exemplu mediile „boxy” sau prezența slabă, și propune ajustări EQ concrete",
+          "Interfață React Native, procesarea semnalului în Python, ESP32 cu server local",
+        ],
       },
     ],
   },

@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import type { Screenshot } from "@/lib/screenshots";
 import { SPRING } from "./Disclosure";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
@@ -16,7 +17,7 @@ export function ScreenshotGallery({
   labels,
   placeholderIcon,
 }: {
-  images: string[];
+  images: Screenshot[];
   name: string;
   accent: string;
   emptyLabel: string;
@@ -75,12 +76,12 @@ export function ScreenshotGallery({
   return (
     <MotionConfig reducedMotion="user">
       <div className="no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4">
-        {images.map((src, i) => (
+        {images.map(({ src, label }, i) => (
           <button
             key={src}
             type="button"
             onClick={() => setIndex(i)}
-            aria-label={`${labels.open} ${i + 1} · ${name}`}
+            aria-label={`${labels.open}: ${name}${label ? ` – ${label}` : ` ${i + 1}`}`}
             className="press relative aspect-[9/19.5] w-[150px] shrink-0 snap-start rounded-[18px] focus-visible:ring-2 focus-visible:ring-tint focus-visible:outline-none sm:w-[170px]"
           >
             <motion.div
@@ -91,7 +92,7 @@ export function ScreenshotGallery({
             >
               <Image
                 src={src}
-                alt={`${name} screenshot ${i + 1}`}
+                alt={label ? `${name}: ${label}` : `${name} screenshot ${i + 1}`}
                 fill
                 sizes="(min-width: 640px) 170px, 150px"
                 className="object-cover"
@@ -121,15 +122,15 @@ export function ScreenshotGallery({
               transition={{ duration: 0.25 }}
             />
             <motion.div
-              layoutId={`shot-${images[index]}`}
+              layoutId={`shot-${images[index].src}`}
               className="relative aspect-[9/19.5] h-[min(85dvh,calc(90vw*19.5/9))] overflow-hidden bg-black"
               style={{ borderRadius: 36 }}
               transition={SPRING}
               onClick={(e) => e.stopPropagation()}
             >
               <Image
-                src={images[index]}
-                alt={`${name} screenshot ${index + 1}`}
+                src={images[index].src}
+                alt={images[index].label ? `${name}: ${images[index].label}` : `${name} screenshot ${index + 1}`}
                 fill
                 sizes="420px"
                 className="object-contain"
